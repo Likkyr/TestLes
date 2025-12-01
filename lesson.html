@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni402 - Урок</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1><span class="logo-uni">Uni</span><span class="logo-402">402</span></h1>
+                </a>
+                <p class="tagline">Микроплатежи за знания • Без регистрации</p>
+            </div>
+            <div class="stats">
+                <a href="index.html" class="btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Назад к урокам
+                </a>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="lesson-view">
+                <div class="lesson-header-view">
+                    <h2 id="lesson-title">Введение в блокчейн</h2>
+                    <div class="lesson-meta">
+                        <span class="lesson-price-large" id="lesson-price">0.02 USDC</span>
+                        <span class="lesson-type-badge" id="lesson-type">
+                            <i class="fas fa-file-alt"></i> Текст
+                        </span>
+                    </div>
+                </div>
+                
+                <p class="lesson-description-view" id="lesson-description">
+                    Основы технологии блокчейн и её применение в современных системах.
+                </p>
+                
+                <div class="content-locked" id="locked-content">
+                    <div class="locked-message">
+                        <i class="fas fa-lock fa-3x"></i>
+                        <h3>Доступ к уроку заблокирован</h3>
+                        <p>Для просмотра этого урока необходимо произвести микроплатеж через протокол x402.</p>
+                        <button class="btn-create btn-unlock" id="unlock-lesson">
+                            <i class="fas fa-lock-open"></i> Unlock via x402
+                        </button>
+                        <p class="help-text">После оплаты доступ к уроку будет открыт мгновенно</p>
+                    </div>
+                </div>
+                
+                <div class="content-unlocked" id="unlocked-content" style="display: none;">
+                    <div class="content-container">
+                        <div class="content-header">
+                            <h3><i class="fas fa-check-circle" style="color: #28a745;"></i> Содержимое урока</h3>
+                            <p class="unlocked-info">Урок разблокирован • Доступ предоставлен навсегда</p>
+                        </div>
+                        
+                        <div class="lesson-content" id="lesson-content">
+                        
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lesson-info">
+                    <h4><i class="fas fa-info-circle"></i> О протоколе x402</h4>
+                    <p>Протокол x402 позволяет осуществлять мгновенные микроплатежи без регистрации и авторизации. После подтверждения транзакции в сети Solana доступ к контенту предоставляется автоматически.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Uni402 • Минималистичная платформа для микроплатежей за знания</p>
+            <p class="footer-links">
+                <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                <span class="separator">•</span>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                <span class="separator">•</span>
+                <a href="#"><i class="fas fa-book"></i> Документация</a>
+            </p>
+        </footer>
+    </div>
+
+
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-lock"></i> Разблокировка урока</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="payment-details">
+                    <div class="payment-item">
+                        <span class="payment-label">Урок:</span>
+                        <span class="payment-value" id="payment-lesson-title">Введение в блокчейн</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Цена:</span>
+                        <span class="payment-value" id="payment-price">0.02 USDC</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Адрес получателя:</span>
+                        <span class="payment-value address">Hx402UniPay...Z9s1L3</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Сеть:</span>
+                        <span class="payment-value">Solana</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Сообщение:</span>
+                        <span class="payment-value">x402 payment required for lesson access</span>
+                    </div>
+                </div>
+                
+                <div class="payment-actions">
+                    <button class="btn-pay" id="connect-phantom">
+                        <i class="fas fa-wallet"></i> Подключить Phantom
+                    </button>
+                    <p class="help-text">После подключения подтвердите транзакцию в Phantom Wallet</p>
+                </div>
+                
+                <div class="payment-status" id="payment-status" style="display: none;">
+                    <div class="status-success">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Оплата подтверждена!</h4>
+                        <p>Доступ к уроку открыт. Страница будет обновлена...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
